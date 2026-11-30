@@ -1,58 +1,52 @@
-
 import { useState } from "react";
-import {
-  StyleSheet,
-  TouchableOpacity,
-  View,
-  Text
-} from "react-native";
+import { StyleSheet, TouchableOpacity, View } from "react-native";
+
+import { ThemedText } from "../components/themed-text";
+import { ThemedView } from "../components/themed-view";
 
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(1);
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>
-        Aplicación de pedidos
-      </Text>
+    <ThemedView style={styles.container}>
+      <ThemedText style={styles.titulo}>Aplicación de pedidos</ThemedText>
 
-      <View style={styles.card}>
-        <Text style={styles.nombreProducto}>
+      <ThemedView style={styles.card}>
+        <ThemedText style={styles.nombreProducto}>
           Hamburguesa clásica
-        </Text>
+        </ThemedText>
 
-        <Text style={styles.precio}>
-          Precio: $18.000 COP
-        </Text>
+        <ThemedText style={styles.descripcion}>
+          Hamburguesa con carne, queso y vegetales.
+        </ThemedText>
+
+        <ThemedText style={styles.precio}>Precio: $18.000 COP</ThemedText>
 
         <View style={styles.controles}>
           <TouchableOpacity
             style={styles.boton}
             onPress={() => setCantidad(Math.max(1, cantidad - 1))}
           >
-            <Text style={styles.textoBoton}>-</Text>
+            <ThemedText style={styles.textoBoton}>-</ThemedText>
           </TouchableOpacity>
 
-          <Text style={styles.cantidadTexto}>
-            {cantidad}
-          </Text>
+          <ThemedText style={styles.cantidadTexto}>{cantidad}</ThemedText>
 
           <TouchableOpacity
             style={styles.boton}
             onPress={() => setCantidad(cantidad + 1)}
           >
-            <Text style={styles.textoBoton}>+</Text>
+            <ThemedText style={styles.textoBoton}>+</ThemedText>
           </TouchableOpacity>
         </View>
-      </View>
-    </View>
+      </ThemedView>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
     justifyContent: "center",
     alignItems: "center",
     padding: 20,
@@ -61,25 +55,29 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
     marginBottom: 20,
-    color: "#333",
+    textAlign: "center",
   },
   card: {
-    backgroundColor: "#fff",
     padding: 20,
     borderRadius: 10,
     width: "100%",
     alignItems: "center",
-    elevation: 3,
+    borderWidth: 1,
+    borderColor: "#cccccc",
+    gap: 12,
   },
   nombreProducto: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: "bold",
-    marginBottom: 10,
+  },
+  descripcion: {
+    fontSize: 14,
+    textAlign: "center",
+    opacity: 0.7,
   },
   precio: {
     fontSize: 16,
-    color: "#666",
-    marginBottom: 15,
+    marginVertical: 5,
   },
   controles: {
     flexDirection: "row",
@@ -88,17 +86,18 @@ const styles = StyleSheet.create({
   },
   boton: {
     backgroundColor: "#2e7d32",
-    paddingHorizontal: 15,
+    paddingHorizontal: 18,
     paddingVertical: 8,
     borderRadius: 5,
   },
   textoBoton: {
-    color: "#fff",
-    fontSize: 18,
+    color: "#ffffff",
+    fontSize: 20,
     fontWeight: "bold",
   },
   cantidadTexto: {
     fontSize: 18,
     fontWeight: "bold",
+    marginHorizontal: 10,
   },
 });

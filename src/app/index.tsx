@@ -7,6 +7,9 @@ import { ThemedView } from "../components/themed-view";
 export default function HomeScreen() {
   const [cantidad, setCantidad] = useState(1);
 
+  const precio = 18000;
+  const total = cantidad * precio;
+
   return (
     <ThemedView style={styles.container}>
       <ThemedText style={styles.titulo}>Aplicación de pedidos</ThemedText>
@@ -39,6 +42,18 @@ export default function HomeScreen() {
             <ThemedText style={styles.textoBoton}>+</ThemedText>
           </TouchableOpacity>
         </View>
+      </ThemedView>
+
+      <ThemedView style={styles.resumenCard}>
+        <ThemedText style={styles.subtitulo}>Resumen del Pedido</ThemedText>
+
+        <ThemedText>Cantidad total: {cantidad}</ThemedText>
+
+        <ThemedText>Precio unitario: $18.000 COP</ThemedText>
+
+        <ThemedText style={styles.total}>
+          Total a pagar: ${total.toLocaleString("es-CO")} COP
+        </ThemedText>
       </ThemedView>
     </ThemedView>
   );
@@ -99,5 +114,25 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "bold",
     marginHorizontal: 10,
+  },
+  resumenCard: {
+    marginTop: 20,
+    padding: 15,
+    borderRadius: 8,
+    width: "100%",
+    borderStyle: "dashed",
+    borderWidth: 1,
+    borderColor: "#2e7d32",
+    gap: 10,
+  },
+  subtitulo: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 5,
+  },
+  total: {
+    fontSize: 17,
+    fontWeight: "bold",
+    color: "#2e7d32",
   },
 });
